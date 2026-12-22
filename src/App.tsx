@@ -292,7 +292,7 @@ export default function App() {
           <div className="flex items-start justify-between mb-3">
             <div>
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#8E8A82] font-semibold block mb-0.5">{tab === 'profile' ? 'Account' : 'Wishlist'}</span>
-              <h1 className="font-editorial italic text-[36px] font-bold tracking-tight leading-none text-[#EFECE6]">{tab === 'profile' ? 'Профиль' : 'Мои желания'}</h1>
+              <h1 className="font-editorial italic text-[40px] font-normal tracking-[-0.04em] leading-[0.85] text-[#EFECE6]">{tab === 'profile' ? <span className="italic font-normal">профиль</span> : <><span className="font-normal not-italic">мои </span><span className="italic font-normal">желания</span></>}</h1>
               <p className="text-xs text-[#8E8A82] mt-1.5">
                 {tab === 'private' ? 'Личный список только для тебя' : tab === 'public' ? 'Общий список для подарков' : tab === 'fulfilled' ? 'История купленных желаний' : 'Настройки имени и синхронизации'}
               </p>
