@@ -285,7 +285,9 @@ export default function App() {
         {shareOwnerId ? (
           <div className="bg-[#1E1E1E] border border-[#2C2C2C] rounded-3xl p-5 mb-2">
             <span className="text-[10px] uppercase tracking-[0.18em] text-[#EFECE6] font-bold">Curated Wishlist</span>
-            <h1 className="font-editorial italic text-3xl font-bold tracking-tight mt-1 text-[#EFECE6]">Подарки: {wishes[0]?.owner_name || 'Вишлист друга'}</h1>
+            <h1 className="font-editorial text-[44px] font-normal tracking-[-0.04em] leading-[0.82] text-[#EFECE6]">
+    {tab === "profile" ? <span className="italic">профиль</span> : <><span className="block not-italic">мои</span><span className="block italic">желания</span></>}
+  </h1>
             <p className="text-xs text-[#8E8A82] mt-1.5">Нажми «Я подарю», чтобы другие гости знали, что подарок выбран</p>
           </div>
         ) : (
