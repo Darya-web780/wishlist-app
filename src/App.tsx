@@ -39,6 +39,76 @@ function getTelegramUser() {
   return null;
 }
 
+function CardImageCarousel({ images }: { images: string[] }) {
+  const [idx, setIdx] = useState(0);
+  if (!images || images.length === 0) {
+    return <div className="w-full h-full flex items-center justify-center text-[#6B6760]"><ImageIcon size={26} /></div>;
+  }
+  if (images.length === 1) {
+    return <img src={images[0]} alt="" className="w-full h-full object-cover" />;
+  }
+  return (
+    <div className="relative w-full h-full">
+      <div
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          const next = Math.round(el.scrollLeft / el.clientWidth);
+          if (next !== idx && next >= 0 && next < images.length) setIdx(next);
+        }}
+        className="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {images.map((src, i) => (
+          <img key={i} src={src} alt="" className="w-full h-full object-cover shrink-0 snap-start select-none" draggable={false} />
+        ))}
+      </div>
+      <span className="absolute top-2.5 left-2.5 bg-[#EFECE6]/85 backdrop-blur-md text-[#141414] text-[10px] px-2 py-0.5 rounded-full font-medium pointer-events-none">
+        {idx + 1}/{images.length}
+      </span>
+    </div>
+  );
+}
+
+function ModalImageCarousel({ images }: { images: string[] }) {
+  const [idx, setIdx] = useState(0);
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+  if (!images || images.length === 0) {
+    return <div className="w-full h-full flex items-center justify-center text-[#6B6760]"><ImageIcon size={40} /></div>;
+  }
+  const goTo = (next: number) => {
+    const wrapped = (next + images.length) % images.length;
+    setIdx(wrapped);
+    if (scrollRef.current) {
+      scrollRef.current.scrollTo({ left: wrapped * scrollRef.current.clientWidth, behavior: "smooth" });
+    }
+  };
+  return (
+    <div className="relative w-full h-full">
+      <div
+        ref={scrollRef}
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          const next = Math.round(el.scrollLeft / el.clientWidth);
+          if (next !== idx && next >= 0 && next < images.length) setIdx(next);
+        }}
+        className="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {images.map((src, i) => (
+          <img key={i} src={src} alt="" className="w-full h-full object-cover shrink-0 snap-start select-none" draggable={false} />
+        ))}
+      </div>
+      {images.length > 1 && (
+        <>
+          <button onClick={() => goTo(idx - 1)} className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-[#141414]/85 text-[#EFECE6]"><ChevronLeft size={18} /></button>
+          <button onClick={() => goTo(idx + 1)} className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-[#141414]/85 text-[#EFECE6]"><ChevronRight size={18} /></button>
+          <span className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#141414]/80 backdrop-blur-md text-[#EFECE6] text-[11px] px-2.5 py-0.5 rounded-full pointer-events-none">
+            {idx + 1} / {images.length}
+          </span>
+        </>
+      )}
+    </div>
+  );
+}
+
 export default function App() {
   const [userId, setUserId] = useState('');
   const [userName, setUserName] = useState('');
@@ -51,8 +121,7 @@ export default function App() {
   const [tempName, setTempName] = useState('');
   const [tempSyncId, setTempSyncId] = useState('');
   const [selectedWish, setSelectedWish] = useState<Wish | null>(null);
-  const [photoIdx, setPhotoIdx] = useState(0);
-  const [showForm, setShowForm] = useState(false);
+    const [showForm, setShowForm] = useState(false);
   const [editingWish, setEditingWish] = useState<Wish | null>(null);
   const [inPrivate, setInPrivate] = useState(true);
   const [inPublic, setInPublic] = useState(false);
@@ -365,10 +434,9 @@ export default function App() {
             {visibleWishes.map(w => {
               const bookedForGuest = Boolean(shareOwnerId && w.is_booked);
               return (
-                <div key={w.id} onClick={() => { setSelectedWish(w); setPhotoIdx(0); }} className={`bg-[#1E1E1E] rounded-3xl overflow-hidden border border-[#2C2C2C] flex flex-col justify-between cursor-pointer transition relative ${bookedForGuest ? 'opacity-50' : 'hover:border-[#EFECE6]/50'}`}>
+                <div key={w.id} onClick={() => { setSelectedWish(w); }} className={`bg-[#1E1E1E] rounded-3xl overflow-hidden border border-[#2C2C2C] flex flex-col justify-between cursor-pointer transition relative ${bookedForGuest ? 'opacity-50' : 'hover:border-[#EFECE6]/50'}`}>
                   <div className="relative aspect-[4/5] bg-[#262626] w-full overflow-hidden">
-                    {w.images?.length > 0 ? <img src={w.images[0]} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-[#6B6760]"><ImageIcon size={26} /></div>}
-                    {w.images?.length > 1 && <span className="absolute top-2.5 left-2.5 bg-[#EFECE6]/80 text-[#141414] text-[10px] px-2 py-0.5 rounded-full font-medium">1/{w.images.length}</span>}
+                    <CardImageCarousel images={w.images} />
                     {bookedForGuest && (
                       <div className="absolute inset-0 bg-[#EFECE6]/50 flex items-center justify-center p-2">
                         <span className="bg-[#EFECE6] text-[#141414] text-xs font-bold px-3 py-1.5 rounded-full">Забронировано</span>
@@ -429,22 +497,10 @@ export default function App() {
       )}
 
       {selectedWish && (
-        <div onClick={() => setSelectedWish(null)} className="fixed inset-0 z-40 bg-[#EFECE6]/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+        <div onClick={() => setSelectedWish(null)} className="fixed inset-0 z-40 bg-[#0B0B0B]/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
           <div onClick={e => e.stopPropagation()} className="bg-[#1E1E1E] border border-[#2C2C2C] rounded-3xl w-full max-w-md overflow-hidden max-h-[90vh] flex flex-col">
             <div className="relative aspect-square bg-[#262626] w-full shrink-0">
-              {selectedWish.images?.length > 0 ? (
-                <>
-                  <img src={selectedWish.images[photoIdx]} alt="" className="w-full h-full object-cover" />
-                  {selectedWish.images.length > 1 && (
-                    <>
-                      <button onClick={() => setPhotoIdx((photoIdx - 1 + selectedWish.images.length) % selectedWish.images.length)} className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-[#141414]/85 text-[#EFECE6]"><ChevronLeft size={18} /></button>
-                      <button onClick={() => setPhotoIdx((photoIdx + 1) % selectedWish.images.length)} className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-[#141414]/85 text-[#EFECE6]"><ChevronRight size={18} /></button>
-                    </>
-                  )}
-                </>
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-[#6B6760]"><ImageIcon size={40} /></div>
-              )}
+              <ModalImageCarousel images={selectedWish.images} />
               <button onClick={() => setSelectedWish(null)} className="absolute top-3 right-3 p-2 rounded-full bg-[#141414]/85 text-[#EFECE6]"><X size={18} /></button>
             </div>
             <div className="p-5 overflow-y-auto space-y-4">
