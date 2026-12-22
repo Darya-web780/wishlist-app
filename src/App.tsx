@@ -285,14 +285,14 @@ export default function App() {
         {shareOwnerId ? (
           <div className="bg-[#1E1E1E] border border-[#2C2C2C] rounded-3xl p-5 mb-2">
             <span className="text-[10px] uppercase tracking-[0.18em] text-[#EFECE6] font-bold">Curated Wishlist</span>
-            <h1 className="text-2xl font-bold tracking-tight mt-1 text-[#EFECE6]">Подарки: {wishes[0]?.owner_name || 'Вишлист друга'}</h1>
+            <h1 className="font-editorial italic text-3xl font-bold tracking-tight mt-1 text-[#EFECE6]">Подарки: {wishes[0]?.owner_name || 'Вишлист друга'}</h1>
             <p className="text-xs text-[#8E8A82] mt-1.5">Нажми «Я подарю», чтобы другие гости знали, что подарок выбран</p>
           </div>
         ) : (
           <div className="flex items-start justify-between mb-3">
             <div>
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#8E8A82] font-semibold block mb-0.5">{tab === 'profile' ? 'Account' : 'Wishlist'}</span>
-              <h1 className="text-[28px] font-bold tracking-tight leading-none text-[#EFECE6]">{tab === 'profile' ? 'Профиль' : 'Мои желания'}</h1>
+              <h1 className="font-editorial italic text-[36px] font-bold tracking-tight leading-none text-[#EFECE6]">{tab === 'profile' ? 'Профиль' : 'Мои желания'}</h1>
               <p className="text-xs text-[#8E8A82] mt-1.5">
                 {tab === 'private' ? 'Личный список только для тебя' : tab === 'public' ? 'Общий список для подарков' : tab === 'fulfilled' ? 'История купленных желаний' : 'Настройки имени и синхронизации'}
               </p>
@@ -379,9 +379,9 @@ export default function App() {
                     )}
                   </div>
                   <div className="p-3 flex flex-col gap-1">
-                    <p className="text-xs font-semibold text-[#EFECE6] line-clamp-2 leading-snug">{w.title || 'Без названия'}</p>
+                    <p className="font-editorial text-[16px] font-semibold text-[#EFECE6] line-clamp-2 leading-snug">{w.title || 'Без названия'}</p>
                     <div className="flex items-center justify-between pt-0.5">
-                      {w.price ? <span className="text-xs font-bold text-[#EFECE6]">{w.price} BYN</span> : <span className="text-[11px] text-[#8E8A82]">Цена не указана</span>}
+                      {w.price ? <span className="font-editorial italic text-[15px] font-bold text-[#EFECE6]">{w.price} BYN</span> : <span className="text-[11px] text-[#8E8A82]">Цена не указана</span>}
                       {w.is_fulfilled && !shareOwnerId && <span className="text-[10px] bg-[#EFECE6]/15 text-[#EFECE6] px-2 py-0.5 rounded-full font-semibold">Исполнено</span>}
                     </div>
                     {shareOwnerId && (
@@ -445,8 +445,8 @@ export default function App() {
             </div>
             <div className="p-5 overflow-y-auto space-y-4">
               <div className="flex items-start justify-between gap-3">
-                <h2 className="text-lg font-bold leading-snug text-[#EFECE6]">{selectedWish.title || 'Без названия'}</h2>
-                {selectedWish.price && <span className="text-sm font-bold text-[#EFECE6] bg-[#EFECE6]/10 px-3 py-1 rounded-full shrink-0">{selectedWish.price} BYN</span>}
+                <h2 className="font-editorial italic text-2xl font-bold leading-snug text-[#EFECE6]">{selectedWish.title || 'Без названия'}</h2>
+                {selectedWish.price && <span className="font-editorial italic text-lg font-bold text-[#EFECE6] bg-[#EFECE6]/10 px-3 py-1 rounded-full shrink-0">{selectedWish.price} BYN</span>}
               </div>
               {selectedWish.description && <p className="text-sm text-[#B8B3A8] leading-relaxed whitespace-pre-line">{selectedWish.description}</p>}
               {selectedWish.where_to_buy && (
@@ -476,7 +476,7 @@ export default function App() {
         <div className="fixed inset-0 z-50 bg-[#141414] overflow-y-auto p-5 pb-10">
           <div className="max-w-md mx-auto">
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-xl font-bold text-[#EFECE6]">{editingWish ? 'Редактировать' : 'Новое желание'}</h2>
+              <h2 className="font-editorial italic text-3xl font-bold text-[#EFECE6]">{editingWish ? 'Редактировать' : 'Новое желание'}</h2>
               <button onClick={() => setShowForm(false)} className="p-2 rounded-full bg-[#1E1E1E] border border-[#2C2C2C] text-[#EFECE6]"><X size={20} /></button>
             </div>
             <form onSubmit={handleSave} className="space-y-4">
