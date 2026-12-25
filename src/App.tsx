@@ -334,8 +334,11 @@ export default function App() {
   }
 
   const copyShareLink = () => {
-    navigator.clipboard?.writeText(`${window.location.origin}${window.location.pathname}?share=${userId}`);
-    showToast('Ссылка на «Общий» вишлист скопирована');
+    const sender = userName.trim() || getTelegramUser()?.first_name || "Друг";
+    const link = `${window.location.origin}${window.location.pathname}?share=${userId}`;
+    const inviteText = `${sender} делится своим вишлистом в NOIVÉ. 🖤\nИдеи подарков с анонимной бронью в один клик ✨\n${link}`;
+    navigator.clipboard?.writeText(inviteText);
+    showToast("Приглашение со ссылкой скопировано");
   };
 
   const copyAppLink = () => {
