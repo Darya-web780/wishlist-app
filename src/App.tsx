@@ -202,16 +202,15 @@ export default function App() {
   }, [userId, shareOwnerId]);
 
   useEffect(() => {
-    if (!userId || shareOwnerId) return;
+    if (!userId || shareOwnerId || userId.startsWith("user_")) return;
     const tgUser = getTelegramUser();
     const displayName = userName || tgUser?.first_name || null;
     const tgUsername = tgUser?.username || null;
     supabase.from("app_users").upsert({
       user_id: userId,
       name: displayName,
-      username: tgUsername,
-      last_seen: new Date().toISOString()
-    }).then(() => {
+      username: tgUsername
+    }, { onConflict: "user_id", ignoreDuplicates: true }).then(() => {
       if (userId === ADMIN_ID) loadAdminUsers();
     });
   }, [userId, userName, shareOwnerId]);
